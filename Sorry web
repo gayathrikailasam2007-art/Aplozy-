@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harish ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #8b1745;
+  background: linear-gradient(135deg,#ffe0eb,#f5b6ce,#fff0f5);
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 15px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.active { display: flex; }
+
+.card {
+  background: rgba(255,255,255,.95);
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 30px #a83c6850;
+}
+
+h1 { color: #d63375; }
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+button {
+  background: #d63375;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 22px;
+  margin: 9px 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #aaa;
+}
+
+input {
+  padding: 13px;
+  border: 2px solid #ee9cba;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 18px;
+  margin: 12px;
+  width: 85%;
+}
+
+.heart {
+  font-size: 60px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.word {
+  font-size: 30px;
+  letter-spacing: 9px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.letters button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+}
+
+.language {
+  background: #fff0f5;
+  padding: 12px;
+  border-radius: 15px;
+  margin: 9px 0;
+}
+
+.gift {
+  font-size: 110px;
+  cursor: pointer;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+.bouquet {
+  font-size: 100px;
+  animation: beat 2s infinite;
+}
+
+.final {
+  font-size: 23px;
+  color: #c2185b;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 1. HANGMAN GAME -->
+
+<section class="page active" id="page1">
+<div class="card">
+
+<div class="heart">❤️</div>
+<h1>Hey Harish!</h1>
+<h2>A Little Game For You 🎮</h2>
+
+<p>Guess the secret word to unlock your surprise!</p>
+<p><b>Hint:</b> The most special family bond.</p>
+
+<div id="hangman" style="font-size:35px">❤️❤️❤️❤️❤️</div>
+
+<div class="word" id="word"></div>
+
+<p>Choose the correct letters:</p>
+
+<div class="letters" id="letters"></div>
+
+<p id="gameMessage"></p>
+
+<button id="continueGame"
+style="display:none"
+onclick="nextPage(2)">
+Continue to Surprise ❤️
+</button>
+
+<button onclick="resetGame()">Play Again 🔄</button>
+
+</div>
+</section>
+
+
+<!-- 2. PASSWORD PAGE -->
+
+<section class="page" id="page2">
+<div class="card">
+
+<div class="heart">🔐❤️</div>
+
+<h1>One More Step!</h1>
+<h2>Unlock My Heart, Harish 🫂</h2>
+
+<p>Enter your secret password!</p>
+
+<input type="password" id="password"
+placeholder="Enter password">
+
+<br>
+
+<button onclick="unlock()">Unlock My Surprise 💗</button>
+
+<p id="error" style="color:red"></p>
+
+</div>
+</section>
+
+
+<!-- 3. APOLOGY PAGE -->
+
+<section class="page" id="page3">
+<div class="card">
+
+<div class="heart">🥺❤️</div>
+
+<h1>I'm Sorry, Harish!</h1>
+
+<p>
+Some feelings are difficult to express
+in just one language.
+So here is my little apology in many languages.
+</p>
+
+<div class="language">
+🇬🇧 English: I'm truly sorry.
+</div>
+
+<div class="language">
+🇮🇳 Tamil: என்னை மன்னிச்சிடு அண்ணா ❤️
+</div>
+
+<div class="language">
+🇮🇳 Hindi: मुझे माफ कर दो।
+</div>
+
+<div class="language">
+🇫🇷 French: Je suis désolée.
+</div>
+
+<div class="language">
+🇪🇸 Spanish: Lo siento mucho.
+</div>
+
+<div class="language">
+🇩🇪 German: Es tut mir leid.
+</div>
+
+<div class="language">
+🇮🇹 Italian: Mi dispiace.
+</div>
+
+<p>
+If I hurt you knowingly or unknowingly,
+I'm really sorry.
+I never wanted to make you feel bad.
+</p>
+
+<p>
+I miss our conversations, our silly moments
+and our happiness.
+</p>
+
+<p>Our bond means so much to me. 🫂</p>
+
+<button onclick="nextPage(4)">
+Open Your Gift 🎁
+</button>
+
+</div>
+</section>
+
+
+<!-- 4. GIFT BOX PAGE -->
+
+<section class="page" id="page4">
+<div class="card">
+
+<h1>A Special Gift For You! 🎀</h1>
+
+<p>This gift contains a message straight from my heart.</p>
+
+<p>Tap the gift box to open it!</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div id="giftMessage" style="display:none">
+
+<div class="heart">❤️</div>
+
+<h1>Surprise Harish!</h1>
+
+<h2>YOU ARE THE BEST BROTHER IN THE WORLD! 🌍</h2>
+
+<p>
+You are not just my brother.
+You are one of the most special people
+in my life.
+</p>
+
+<p>
+Even if we have misunderstandings,
+you will always have a special place
+in my heart.
+</p>
+
+<p>I am lucky to have you as my brother. ♾️</p>
+
+<button onclick="nextPage(5)">
+One Last Surprise 💐
+</button>
+
+</div>
+</div>
+</section>
+
+
+<!-- 5. FINAL BOUQUET PAGE -->
+
+<section class="page" id="page5">
+<div class="card">
+
+<h1>For My Forever Brother ❤️</h1>
+
+<div class="bouquet">💐</div>
+
+<h2>A Bouquet Full Of Love!</h2>
+
+<p class="final">
+"I wish to have you as my brother
+in every universe." ♾️
+</p>
+
+<p>
+In every lifetime, in every universe,
+I would still choose you as my brother.
+</p>
+
+<p>
+No distance, no misunderstanding
+can change the special place you have
+in my heart.
+</p>
+
+<h2>Love You Always, Harish! 🫂</h2>
+
+<h1>Forever Your Sister ❤️</h1>
+
+<p>Made with love, just for you.</p>
+
+<div class="heart">❤️</div>
+
+</div>
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function nextPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  window.scrollTo(0,0);
+}
+
+
+// HANGMAN GAME
+
+const secretWord = "BROTHER";
+let guessed = [];
+let mistakes = 0;
+const maxMistakes = 5;
+
+function createGame() {
+
+  const keyboard = document.getElementById("letters");
+  keyboard.innerHTML = "";
+
+  for(let letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+
+    const btn = document.createElement("button");
+    btn.innerText = letter;
+
+    btn.onclick = function() {
+      guessLetter(letter, btn);
+    };
+
+    keyboard.appendChild(btn);
+  }
+
+  updateGame();
+}
+
+function updateGame() {
+
+  let display = "";
+
+  for(let letter of secretWord) {
+    display += guessed.includes(letter) ? letter : "_";
+    display += " ";
+  }
+
+  document.getElementById("word").innerText = display;
+
+  const stages = ["❤️❤️❤️❤️❤️","❤️❤️❤️❤️💔",
+                  "❤️❤️❤️💔💔","❤️❤️💔💔💔",
+                  "❤️💔💔💔💔","💔💔💔💔💔"];
+
+  document.getElementById("hangman").innerText =
+    stages[mistakes];
+
+  if(secretWord.split("").every(letter => guessed.includes(letter))) {
+
+    document.getElementById("gameMessage").innerText =
+      "Amazing! You guessed BROTHER! ❤️";
+
+    document.getElementById("continueGame").style.display = "inline-block";
+    disableKeyboard();
+    return;
+  }
+
+  if(mistakes >= maxMistakes) {
+
+    document.getElementById("gameMessage").innerText =
+      "Game over! Try again, Harish! ❤️";
+
+    disableKeyboard();
+  }
+}
+
+function guessLetter(letter, button) {
+
+  if(guessed.includes(letter) || mistakes >= maxMistakes)
+    return;
+
+  guessed.push(letter);
+  button.disabled = true;
+
+  if(!secretWord.includes(letter)) {
+    mistakes++;
+  }
+
+  updateGame();
+}
+
+function disableKeyboard() {
+  document.querySelectorAll("#letters button").forEach(btn => {
+    btn.disabled = true;
+  });
+}
+
+function resetGame() {
+  guessed = [];
+  mistakes = 0;
+
+  document.getElementById("gameMessage").innerText = "";
+  document.getElementById("continueGame").style.display = "none";
+
+  createGame();
+}
+
+
+// PASSWORD CHECK
+
+function unlock() {
+
+  const pass = document.getElementById("password").value;
+
+  if(pass === "1721") {
+
+    nextPage(3);
+    startMusic();
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "Wrong password! Try again ❤️";
+
+  }
+}
+
+
+// GIFT BOX
+
+function openGift() {
+
+  document.getElementById("giftMessage").style.display = "block";
+
+  document.querySelector(".gift").innerText = "🎉💝";
+
+}
+
+
+// ORIGINAL SOFT BACKGROUND MELODY
+
+let audioContext;
+let musicStarted = false;
+let musicTimer;
+
+function startMusic() {
+
+  if(musicStarted) return;
+
+  musicStarted = true;
+
+  try {
+
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    const notes = [
+      261.63,329.63,392,329.63,
+      293.66,349.23,440,349.23,
+      261.63,329.63,392,523.25
+    ];
+
+    let index = 0;
+
+    function playNote() {
+
+      if(!audioContext ||
+         audioContext.state === "closed") return;
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = notes[index];
+
+      gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.05,audioContext.currentTime + 0.08
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,audioContext.currentTime + 0.7
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + 0.75);
+
+      index = (index + 1) % notes.length;
+    }
+
+    playNote();
+    musicTimer = setInterval(playNote,750);
+
+  } catch(error) {
+    console.log("Music unavailable:",error);
+  }
+}
+
+
+// START GAME
+
+createGame();
+
+</script>
+
+</body>
+</html>
